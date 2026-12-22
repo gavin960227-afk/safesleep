@@ -23,6 +23,13 @@ data/*
 !data/.gitkeep
 !data/sources.csv
 !data/LABELING_GUIDE.md
+!data/snapshot/
+data/snapshot/*
+!data/snapshot/*.csv
+# External photo set: only the labels (keyed by SHA-256) are tracked, never the photos.
+!data/external/
+data/external/*
+!data/external/labels.csv
 
 # Generated training sets in the project root (train_face_baby_v4/v5 scripts)
 /face_v*/
@@ -43,8 +50,7 @@ data/*
 *.webm
 
 # ---------- Models / training output ----------
-# Trained weights and run folders stay out of git; share weights separately
-# (see "Model weights" in the README).
+# Trained weights and run folders stay out of Git. See README for recovery and evaluation.
 models/*
 !models/.gitkeep
 runs/

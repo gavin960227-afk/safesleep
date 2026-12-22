@@ -308,16 +308,9 @@ def parse_args(argv=None):
     ap.add_argument("--host", default="127.0.0.1", help="0.0.0.0 to allow phones on the same network")
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--db", default=str(ROOT / "webdata" / "safesleep.db"))
-    # Same model/alarm options and defaults as main.py
+    # Models, thresholds and alarm timing come from config.yaml, as for main.py
+    ap.add_argument("--config", default=None, help="config file (default: config.yaml)")
     ap.add_argument("--source", default="0", help="camera index (e.g. 0) or path to a video file")
-    ap.add_argument("--face-model", default="runs/detect/model/face_baby_det_v5/weights/best.pt")  # v5: colour + IR + dark/blurry IR
-    ap.add_argument("--pillow-model", default="runs/detect/model/pillow/weights/best.pt")
-    ap.add_argument("--posture-model", default="runs/classify/model/posture_test_model/weights/best.pt")
-    ap.add_argument("--face-conf", type=float, default=0.25)
-    ap.add_argument("--pillow-conf", type=float, default=0.30)
-    ap.add_argument("--posture-conf", type=float, default=0.60)
-    ap.add_argument("--hold", type=float, default=5.0)
-    ap.add_argument("--pillow-hold", type=float, default=1.0)
     ap.add_argument("--stride", type=int, default=1)
     ap.add_argument("--no-sound", action="store_true", help="no beep on this computer (the browser can still beep)")
     ap.add_argument("--leave-mute", type=float, default=60,

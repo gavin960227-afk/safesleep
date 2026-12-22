@@ -2,6 +2,8 @@
 
 A camera watches a sleeping baby and raises an alarm when something looks dangerous: the face is no longer visible, the sleeping posture is unsafe, or there is a pillow on the bed. Three fine-tuned YOLOv8 models look at each frame, and time-based rules decide when to warn. A small web app lets parents watch the live video and keep a sleep and feeding log.
 
+The repository has two monitors. `src/main.py` is the original three-model monitor described first below. `main.py` in the project root and the web app run the [integrated pipeline](#integrated-pipeline-mainpy-and-web-app), which adds a 4-class posture model (`back`, `side`, `stomach`, `face_covered`), a detector for pillows, loose blankets, stuffed toys and bumpers, and an evaluation on held-out and real-world photos.
+
 Final project by Gavin (許維恆) and team.
 
 > **Not a medical device.** This is a student machine-learning project. It must never replace safe-sleep practice (baby on its back, bare firm crib, no loose bedding) or adult supervision. Do not rely on it to protect a real infant.
@@ -39,9 +41,31 @@ A rule fires when its condition is true in at least 80% of the frames in its tim
 
 We prefer false alarms over missed dangers, so recall matters more than precision.
 
+### Integrated pipeline (`main.py` and web app)
+
+```
+camera frame
+ ├── objects detector (YOLOv8s) ──> infant box + pillow / loose_blanket / stuffed_toy / bumper
+ ├── face + baby detector (above) ──> face boxes on screen
+ │                       infant crop ──> posture: YOLOv8s-cls + CLIP ViT-L/14, averaged
+ │                                       back / side / stomach / face_covered
+ ▼
+ per-frame judgement (DANGER / WARNING / OK / NO_BABY) ──> time-window rules ──> OK / WARNING / ALARM
+```
+
+If the objects detector misses the infant, a COCO `person` detector is tried, then the face model's baby box. Models, thresholds and timing are in [config.yaml](config.yaml).
+
+| Rule | Condition in a frame | Result |
+|---|---|---|
+| `danger_seconds: 3` | stomach probability ≥ 0.35, or face covered ≥ 0.45 | **ALARM** (beeps) |
+| `face_missing_seconds: 5` | infant found but no face visible; off by default (`face_rule: false`, see [results](#integrated-pipeline-results)) | **ALARM** (beeps) |
+| `warning_seconds: 3` | hazard object within 15% of the infant box | WARNING |
+
+A rule fires when at least 60% of the frames in its window meet the condition and clears below 20%. Side sleeping is OK by default (`side_is_warning: false`). An empty bed stays quiet.
+
 ## Setup (Windows, PowerShell)
 
-You need 64-bit Python 3.10 to 3.12 (developed on 3.11). An NVIDIA GPU is recommended. The training scripts use `device=0` (the GPU); change it to `"cpu"` if you have none.
+You need 64-bit Python 3.10 to 3.13 (developed on 3.11; the integrated pipeline's reference runs used 3.13.5 with PyTorch 2.6.0 + CUDA 12.4). An NVIDIA GPU is recommended. The training scripts use `device=0` (the GPU); change it to `"cpu"` if you have none.
 
 **1. Clone the project and create a virtual environment**
 
@@ -69,16 +93,17 @@ pip install torch torchvision
 **3. Install the other packages**
 
 ```powershell
-pip install ultralytics opencv-python numpy pyyaml matplotlib
+pip install -r requirements.txt
 ```
 
-> Don't use `pip install -r requirements.txt` on a GPU machine for now. That file pins a different PyTorch version, so it would replace the CUDA build from step 2.
+`requirements.txt` does not list PyTorch, so it keeps the build from step 2. It adds CLIP and scikit-learn for the integrated pipeline.
 
 **4. Check the installation**
 
 ```powershell
 python src/check_env.py      # CUDA available: True (False on a CPU-only install)
 python src/alarm_logic.py    # alarm self-test, needs no models or camera
+python tests/test_alarm_logic.py   # integrated pipeline's alarm rules, no models needed
 ```
 
 ### Model weights
@@ -90,6 +115,8 @@ The trained weights are **not in this repository**. Ask Gavin for the three `bes
 | `runs/detect/model/face_baby_det_v5/weights/best.pt` | `--face-model` |
 | `runs/detect/model/pillow/weights/best.pt` | `--pillow-model` |
 | `runs/classify/model/posture_test_model/weights/best.pt` | `--posture-model` |
+
+The integrated pipeline reads its weights from the paths in [config.yaml](config.yaml): `models/posture_s/`, `models/objects_v2/`, `models/posture_clip.joblib`, the face model at `models/face_baby_det_v5/weights/best.pt` (optional) and `models/yolov8n.pt` (optional COCO fallback). They can be rebuilt with the commands in [Reproduce the integrated pipeline](#reproduce-the-integrated-pipeline). If an optional file is missing, the app prints a notice and runs without it.
 
 ## Run
 
@@ -103,6 +130,16 @@ python src/main.py --source path\to\video.mp4 --save out.mp4      # video file, 
 ```
 
 Press `q` in the video window to quit.
+
+Integrated pipeline, with settings from `config.yaml`:
+
+```powershell
+python main.py                                     # webcam 0
+python main.py --source clip.mp4 --save out.mp4    # video file
+python main.py --source photo.jpg                  # one photo, saves photo_out.jpg
+```
+
+It takes `--stride`, `--save`, `--no-show`, `--no-sound` and `--config`. One frame takes about 0.1 s on an RTX 4070 SUPER.
 
 | Flag | Default | Meaning |
 |---|---|---|
@@ -120,7 +157,7 @@ python src/webapp.py                 # then open http://127.0.0.1:8000
 python src/webapp.py --no-camera     # website only, no models needed
 ```
 
-It adds a login, the baby's profile, live video with warnings, a 7-day sleep log, and sleep and hunger estimates. Monitoring starts once a parent logs in. Unlike `main.py`, the web app only raises alarms while a baby is detected, so an empty bed stays quiet. [WEBAPP.md](WEBAPP.md) has all options, how each feature works, and the known limits.
+It adds a login, the baby's profile, live video with warnings, a 7-day sleep log, and sleep and hunger estimates. Monitoring starts once a parent logs in. The web app runs the integrated pipeline with `config.yaml`. Unlike `src/main.py`, it only raises alarms while a baby is detected, so an empty bed stays quiet. [WEBAPP.md](WEBAPP.md) has all options, how each feature works, and the known limits.
 
 The site uses plain HTTP, so keep it on your home network.
 
@@ -129,9 +166,9 @@ The site uses plain HTTP, so keep it on your home network.
 - [x] Face + baby detector, including infrared-style and dark images (v5)
 - [x] First pillow detector
 - [x] Alarm logic, live monitor and parent web app
-- [ ] Real posture model with 4 classes: `back`, `stomach`, `side`, `face_covered`
-- [ ] Better pillow detector
-- [ ] Other bed objects: `loose_blanket`, `stuffed_toy`, `bumper`
+- [x] Real posture model with 4 classes: `back`, `stomach`, `side`, `face_covered` (integrated pipeline)
+- [ ] Better pillow detector (the objects detector covers pillows, but finds few on real home photos)
+- [x] Other bed objects: `loose_blanket`, `stuffed_toy`, `bumper` (integrated pipeline)
 - [ ] Test on real night-vision footage
 
 | Model | Validation images | Result |
@@ -145,7 +182,42 @@ What these numbers mean:
 
 - **The validation sets are small**, so treat the results as rough. The infrared images are converted colour photos, not real night-vision footage.
 - **The pillow detector misses more than half of the pillows** in its validation set.
-- **The posture model is a stand-in** to test the pipeline. With the planned 4-class model, `stomach` and `face_covered` will raise ALARM and `side` will raise WARNING.
+- **The 3-class posture model is a stand-in** used by `src/main.py`. The integrated pipeline uses the 4-class model below.
+
+### Integrated pipeline results
+
+All figures are per photo. The CLIP head is fitted on the training split only.
+
+| Held-out test split | Result |
+|---|---|
+| Posture ensemble on 49 real photo crops (back, side, stomach) | 33/49 correct |
+| Stomach photos judged DANGER, trained detector alone / with COCO fallback | 11/13 / 12/13 |
+| Back or side photos judged DANGER, trained detector alone / with COCO fallback | 9/36 / 10/36 |
+| Objects detector on 255 test images | mAP50 0.644, mAP50–95 0.426 |
+
+The test split has AI-assigned posture labels pending human review. Face-covering examples were made digitally.
+
+**External photos.** 42 photos of sleeping infants were collected by early-childhood education students. They played no part in training or threshold selection and are not distributed. [data/external/labels.csv](data/external/labels.csv) holds AI-assigned labels pending human review, keyed by SHA-256: 16 back, 10 side, 16 stomach, 6 marked `ambiguous`.
+
+| External photos (42) | Trained detector alone | With COCO fallback (live app) |
+|---|---:|---:|
+| Infant found | 32/42 | 41/42 |
+| Stomach photos judged DANGER | 6/16 | 10/16 |
+| Back or side photos judged DANGER | 3/26 | 3/26 |
+| Posture correct, among photos where the infant was found | 18/32 | 26/41 |
+
+These photos show three weaknesses that the test split did not. The objects detector missed the infant in 10 of 42 photos; the COCO fallback recovers almost all of them. 6 of 9 side photos were classified as back. Bed objects were found in few photos: pillows 5/18, stuffed toys 4/8, loose blankets 1/17, bumpers 0/5.
+
+**Face rule.** Each photo held for 10 s as a still video (`python src/evaluate_face.py`):
+
+| Setting | Test: stomach | Test: back/side | External: stomach | External: back/side |
+|---|---:|---:|---:|---:|
+| No-face rule off (default) | 12/13 | 10/36 | 10/16 | 3/26 |
+| No-face rule on, 5 s | 12/13 | 17/36 | 13/16 | 14/26 |
+
+A visible face does not separate stomach from back sleeping in these photos: prone infants usually turn the head to one side (face found in 10 of 13 test stomach photos), and side sleepers often face away (3 of 10 external side photos). Lowering the face threshold does not help on the validation split, so the rule is off by default. As a fallback for finding the infant, the face model's baby box gave the right posture on 2 of the 10 external photos the objects detector missed, against 8 for COCO `person`, so it is tried last. These are still photos, so real video may behave differently.
+
+Per-photo results are in [results/](results/).
 
 ## Training your own models
 
@@ -174,7 +246,7 @@ python src/train_face_baby_v4_ir.py --out .        # adds grayscale copies
 python src/train_face_baby_v5_hardir.py --out .    # adds dark, blurry, noisy copies
 ```
 
-Run the steps in this order. v4 and v5 are saved in `runs/detect/face_baby_det_v4/` and `..._v5/`, but the scripts and `main.py` look for earlier weights in `runs/detect/model/<name>/weights/best.pt`. So copy each finished `best.pt` there before the next step. If you don't, v5 trains fine but its final comparison stops with a missing-file error.
+Run the steps in this order. Each step saves to `models/<name>/` and reads the previous weights from there, so v5 ends up at `models/face_baby_det_v5/weights/best.pt`, where `config.yaml` looks for it. For `src/main.py`, pass that path with `--face-model`.
 
 ### Pillow detector
 
@@ -192,17 +264,41 @@ python src/make_posture_dataset.py
 python src/train_posture.py --data data/test_postures
 ```
 
-Each training run prints where it saved the weights. If that isn't one of the default paths above, copy the file there or pass its path with `--face-model`, `--pillow-model` or `--posture-model`.
+Each training run prints where it saved the weights (`models/<name>/`). For `src/main.py`, pass the path with `--face-model`, `--pillow-model` or `--posture-model`.
+
+### Reproduce the integrated pipeline
+
+```powershell
+python src/restore_datasets.py       # posture and objects datasets from recorded image hosts, checked by pixel hash
+python src/train_posture.py --model yolov8s-cls.pt --name posture_s --epochs 100 --imgsz 256 --batch 32
+python src/train_objects.py --model yolov8s.pt --data data/objects2/data.yaml --name objects_v2 --epochs 60 --imgsz 640 --batch 8
+python src/posture_clip.py fit
+python src/eval_ensemble.py
+python src/evaluate_pipeline.py --split test                 # add --fallback for the live-app setting
+python src/evaluate_external.py --images path\to\photos      # add --fallback for the live-app setting
+python src/evaluate_face.py                                  # needs the face model; writes results/face.csv
+```
+
+Training uses seed 42. Sources and credits for the restored photos are in [data/sources.csv](data/sources.csv), and [data/snapshot](data/snapshot) fixes images, boxes, crops, splits and hashes. Nine Wikimedia files come from the [snapshot release](https://github.com/cs113062273-bot/safesleep/releases/tag/repro-data-v1). Checkpoints behind the figures (SHA-256):
+
+| Checkpoint | SHA-256 |
+|---|---|
+| `models/posture_s/weights/best.pt` | `b7919152d4b9f0311f8231eb98128b2d2c4ac56384b552ba580bdfdfd484690c` |
+| `models/objects_v2/weights/best.pt` | `87e8c7f518b443ff39c016bcf8615c7ef214a28d228dff6ca50b1c909fa344f6` |
+| `models/face_baby_det_v5/weights/best.pt` | `f3a8259260826f81fae4460bfce2e417aa5a6dfdd0deb562ef7e10de933a1ab8` |
 
 ## Project structure
 
 ```
 safesleep/
+├── main.py                            # integrated live monitor (config.yaml)
 ├── src/
-│   ├── main.py                        # live monitor
-│   ├── alarm_logic.py                 # OK / WARNING / ALARM rules + self-test
+│   ├── main.py                        # original three-model live monitor
+│   ├── pipeline.py, utils.py          # integrated pipeline: detectors + posture ensemble per frame
+│   ├── alarm_logic.py                 # OK / WARNING / ALARM rules (both monitors) + self-test
+│   ├── alarm.py                       # beeper for main.py
 │   ├── webapp.py                      # web server and API
-│   ├── monitor_service.py             # camera + models for the web app
+│   ├── monitor_service.py             # camera + integrated pipeline for the web app
 │   ├── sleep_routine.py, hunger.py    # sleep and hunger estimates + self-tests
 │   ├── web_store.py                   # SQLite database (accounts, sleeps, feeds)
 │   ├── web/                           # HTML, CSS and JavaScript pages
@@ -214,15 +310,19 @@ safesleep/
 │   ├── train_objects.py, train_objects_map50.py
 │   ├── train_face_baby_v4_ir.py, train_face_baby_v5_hardir.py
 │   ├── train_posture.py
-│   ├── check_env.py, smoke_test.py    # check CUDA / the webcam
-│   └── pipeline.py, utils.py          # empty placeholders
+│   ├── posture_clip.py, restore_datasets.py, build_*.py, collect_images.py, ...   # integrated datasets + training
+│   ├── evaluate_*.py, eval_ensemble.py   # evaluation
+│   └── check_env.py, smoke_test.py    # check CUDA / the webcam
+├── tests/                             # integrated pipeline's alarm-rule tests
+├── results/                           # per-photo predictions behind the figures
 ├── data/LABELING_GUIDE.md             # class definitions
+├── data/external/labels.csv, data/snapshot/, data/sources.csv   # labels, manifests, credits (no photos)
 ├── WEBAPP.md                          # web app guide
-├── config.yaml                        # empty placeholder
-└── requirements.txt                   # package list from Gavin's PC (see Setup)
+├── config.yaml                        # integrated pipeline: models, thresholds, alarm timing
+└── requirements.txt                   # packages besides PyTorch
 ```
 
-Not in git: `data/` (except the labeling guide), `runs/`, `models/`, `webdata/`, all weights, images and videos.
+Not in git: `data/` (except the files above), `runs/`, `models/`, `webdata/`, all weights, images and videos.
 
 ## Troubleshooting
 
@@ -235,4 +335,5 @@ Not in git: `data/` (except the labeling guide), `runs/`, `models/`, `webdata/`,
 
 - Posture data: [Infant-Safe-Sleep-Detection](https://universe.roboflow.com/bhone-min-thant/infant-safe-sleep-detection-f2dvm) by `bhone-min-thant` on Roboflow Universe, CC BY 4.0.
 - Face and pillow data: Roboflow projects, CC BY 4.0 according to their exports.
+- Integrated pipeline photos: Wikimedia Commons and Openverse, per-photo credits in [data/sources.csv](data/sources.csv). Pillow and stuffed-toy boxes: [Open Images](https://storage.googleapis.com/openimages/web/download.html), CC BY 4.0. The posture ensemble uses OpenAI CLIP.
 - Models are built with [Ultralytics YOLO](https://github.com/ultralytics/ultralytics) (AGPL-3.0). Check its terms before distributing this project.

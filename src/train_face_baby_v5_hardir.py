@@ -8,7 +8,7 @@ Dataset <out>/face_v5 (data/face is not changed):
   val_hardir: the 20 val images as hard IR (different random seed than train)
 
 Run from the project root:
-  python ..\\safesleep_claude\\train_face_baby_v5_hardir.py
+  python src/train_face_baby_v5_hardir.py
 """
 import argparse
 import shutil
@@ -69,13 +69,13 @@ def f1(cm):
 def main():
     global NAMES
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="../safesleep_claude")
+    ap.add_argument("--out", default=".", help="datasets go to <out>/face_v5, weights to <out>/models")
     ap.add_argument("--epochs", type=int, default=50)
     ap.add_argument("--skip-train", action="store_true")
     args = ap.parse_args()
 
     out = Path(args.out).resolve()
-    data, runs = out / "face_v5", out / "runs" / "detect"
+    data, runs = out / "face_v5", out / "models"
     NAMES = yaml.safe_load((SRC / "face.yaml").read_text())["names"]
 
     # ---- build datasets (rebuilt every run; fixed seeds -> identical images) ----
@@ -120,8 +120,8 @@ def main():
                                  name="face_baby_det_v5", exist_ok=True)
 
     # ---- evaluate v3 / v4 / v5 on hard IR val ----
-    models = {"v3": "runs/detect/model/face_baby_det_v3/weights/best.pt",
-              "v4": "runs/detect/model/face_baby_det_v4/weights/best.pt",
+    models = {"v3": str(runs / "face_baby_det_v3" / "weights" / "best.pt"),
+              "v4": str(runs / "face_baby_det_v4" / "weights" / "best.pt"),
               "v5": str(v5)}
     cms = {}
     for name, w in models.items():

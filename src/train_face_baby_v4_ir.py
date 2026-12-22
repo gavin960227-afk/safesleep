@@ -14,7 +14,7 @@ Steps
      confusion matrix) and conf=0.001 (correct mAP). Print a comparison table.
 
 Run from the project root:
-  python ..\\safesleep_claude\\train_face_baby_v4_ir.py --out ..\\safesleep_claude
+  python src/train_face_baby_v4_ir.py
 """
 import argparse
 import shutil
@@ -60,8 +60,8 @@ def main():
     global SRC, DATA, NAMES
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", default="data/face")
-    ap.add_argument("--out", default="../safesleep_claude", help="where datasets and runs are written")
-    ap.add_argument("--v3", default="runs/detect/model/face_baby_det_v3/weights/best.pt")
+    ap.add_argument("--out", default=".", help="datasets go to <out>/face_v4, weights to <out>/models")
+    ap.add_argument("--v3", default="models/face_baby_det_v3/weights/best.pt")
     ap.add_argument("--epochs", type=int, default=50)
     ap.add_argument("--skip-train", action="store_true", help="reuse existing v4 weights, only evaluate")
     args = ap.parse_args()
@@ -69,7 +69,7 @@ def main():
     SRC = Path(args.src)
     OUT = Path(args.out).resolve()
     DATA = OUT / "face_v4"
-    RUNS = OUT / "runs" / "detect"
+    RUNS = OUT / "models"
     NAMES = yaml.safe_load((SRC / "face.yaml").read_text())["names"]
 
 

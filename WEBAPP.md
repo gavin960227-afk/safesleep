@@ -1,8 +1,8 @@
 # SafeSleep web app
 
-A parent website on top of the existing monitor. Log in, keep the baby's profile, and watch the live camera with the same warnings as `src/main.py`. It adds a sleep routine (7-day log plus age-based estimates) and a hunger estimate.
+A parent website on top of the live monitor. Log in, keep the baby's profile, and watch the live camera with the same warnings as `main.py`. It adds a sleep routine (7-day log plus age-based estimates) and a hunger estimate.
 
-The models, `main.py` and `alarm_logic.py` are unchanged. The web app imports the helper functions from `main.py` and runs the same pipeline per frame, with the same `SafetyMonitor` rules.
+The web app runs the same per-frame pipeline (`src/pipeline.py`) and the same `TimeWindowMonitor` rules as `main.py`, with models, thresholds and alarm timing from `config.yaml`.
 
 ## Run
 
@@ -27,12 +27,12 @@ Self-tests that need no camera or models:
 ```powershell
 python src/sleep_routine.py
 python src/hunger.py
-python src/alarm_logic.py
+python tests/test_alarm_logic.py
 ```
 
 ## Options
 
-The model and alarm flags are the same as in `main.py`: `--source`, `--face-model`, `--pillow-model`, `--posture-model`, `--face-conf`, `--pillow-conf`, `--posture-conf`, `--hold`, `--pillow-hold`, `--stride`, `--no-sound`.
+`--source`, `--stride` and `--no-sound` work as in `main.py`. Models, thresholds and alarm timing come from `config.yaml`; pass `--config` to use another file.
 
 | Flag | Default | Meaning |
 |---|---|---|
@@ -50,11 +50,11 @@ For a quick demo with a short video, use `--sleep-after 5 --wake-after 10 --min-
 
 ## How the features work
 
-**Warnings.** These are the same rules as `main.py`: no face or a dangerous posture for `--hold` s raises ALARM, and a warning posture or a pillow raises WARNING. Unlike `main.py`, the rules are only checked while a baby is detected (the baby box or its face). Before that, the banner says "No baby detected" and nothing beeps. When the baby reappears the rules start with a clean history. While no baby is seen in a frame, no new alarm starts, but one already going keeps going until the baby has been gone for `--absent-after` s. The banner above the video shows the level and the reasons. The PC beeps on ALARM unless you pass `--no-sound`, and the browser beeps too (tick box under the video). Browsers only allow sound after one click on the page.
+**Warnings.** These are the same rules as `main.py` (see the README): stomach sleeping or a covered face raises ALARM (the no-face rule is off by default; set `alarm.face_rule: true` to turn it on), and a pillow, loose blanket, stuffed toy or bumper near the baby raises WARNING. The rules are only checked while a baby is detected (the baby box or its face). Before that, the banner says "No baby detected" and nothing beeps. When the baby reappears the rules start with a clean history. While no baby is seen in a frame, no new alarm starts, but one already going keeps going until the baby has been gone for `--absent-after` s. The banner above the video shows the level and the reasons. The PC beeps on ALARM unless you pass `--no-sound`, and the browser beeps too (tick box under the video). Browsers only allow sound after one click on the page.
 
 **Leave button.** Press **Leaving with baby** (under the video) before you lift the baby out. For 60 s (`--leave-mute`) there's no alarm and no beep, on the PC or in the browser, and the banner counts down. Each press starts a fresh 60 s. The current sleep ends at the moment you press, instead of 5 minutes later. When the mute runs out, alarms only come back once a baby is detected again, so an empty bed stays quiet.
 
-**Sleep.** The baby counts as asleep when the face/baby detector sees the baby (or its face) on the bed for 80% of the last `--sleep-after` seconds. They count as awake once the detector hasn't seen them for 5 minutes (`--wake-after`). The sleep then ends at the moment the baby was last seen, not when the 5 minutes ran out, and goes into the weekly log. A shorter absence, say 4 minutes, doesn't split the sleep. Each sleep is saved with its start and end, and a sleep still open when the app stops is closed at the last time the camera saw it.
+**Sleep.** The baby counts as asleep when a detector sees the baby (or its face) on the bed for 80% of the last `--sleep-after` seconds. They count as awake once the detector hasn't seen them for 5 minutes (`--wake-after`). The sleep then ends at the moment the baby was last seen, not when the 5 minutes ran out, and goes into the weekly log. A shorter absence, say 4 minutes, doesn't split the sleep. Each sleep is saved with its start and end, and a sleep still open when the app stops is closed at the last time the camera saw it.
 
 While the baby is asleep, the page shows the expected length, taken from *The New Parent's Guide to Naps* (Brightest Beginning):
 
@@ -90,7 +90,7 @@ The 7-day log shows a 24-hour timeline per day, with how many sleeps and how man
 
 ## Known limits
 
-- With no baby detected, there's no alarm. If a blanket covers the whole baby so the detector loses both the body and the face, the alarm stops after `--absent-after` s. That's the trade-off of only alarming once a baby is detected. `main.py` itself still alarms on an empty bed.
-- "On the bed" means "the detector sees the baby", so the camera must only see the bed. The face/baby model is still uncertain (10 validation images), so a missed detection can split one sleep into two, and the 60 s smoothing only partly hides this.
+- With no baby detected, there's no alarm. If a blanket covers the whole baby so the detectors lose both the body and the face, the alarm stops after `--absent-after` s. That's the trade-off of only alarming once a baby is detected. `main.py` behaves the same way.
+- "On the bed" means "a detector sees the baby", so the camera must only see the bed. The detectors miss the baby in some real photos (see the README), so a missed detection can split one sleep into two, and the 60 s smoothing only partly hides this.
 - The restless threshold is a first guess. Watch the "movement" value on a calm and on a wriggling baby, then set `--restless`.
 - Passwords are hashed (PBKDF2), but the site is plain HTTP. Keep it on your home network.

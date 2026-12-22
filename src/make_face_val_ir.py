@@ -4,7 +4,7 @@ then validate the existing face/baby model on colour vs. IR images.
 Does NOT modify data/face. Writes:
   data/face_ir/images/val, data/face_ir/labels/val, data/face_ir/face_ir.yaml
   data/face_ir/before_after.jpg       (side-by-side preview)
-  runs/detect/val_face_baby_det_v3_{color,ir}_conf025/  (confusion matrices)
+  models/val_face_baby_det_v3_{color,ir}_conf025/  (confusion matrices)
 
 Run from the project root:
   python make_face_val_ir.py               # plain grayscale
@@ -22,8 +22,8 @@ from ultralytics import YOLO
 ap = argparse.ArgumentParser()
 ap.add_argument("--src", default="data/face")
 ap.add_argument("--out", default="data/face_ir")
-ap.add_argument("--model", default="runs/detect/model/face_baby_det_v3/weights/best.pt")
-ap.add_argument("--project", default="runs/detect", help="where val results go")
+ap.add_argument("--model", default="models/face_baby_det_v3/weights/best.pt")
+ap.add_argument("--project", default="models", help="where val results go")
 ap.add_argument("--conf", type=float, default=0.25, help="threshold for the confusion matrix")
 ap.add_argument("--ir-effects", action="store_true",
                 help="besides grayscale, add the look of a cheap IR night camera")

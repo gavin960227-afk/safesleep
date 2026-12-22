@@ -71,7 +71,7 @@ function renderMonitor(m) {
     $("status-reasons").textContent = (m.reasons || []).join(" · ");
   }
   $("det").innerHTML = [
-    `posture: ${m.posture || "–"}`, `face: ${m.faces}`, `baby: ${m.babies}`, `pillow: ${m.pillows}`,
+    `posture: ${m.posture || "–"}`, `face: ${m.faces}`, `baby: ${m.babies}`, `objects: ${m.objects}`,
     m.on_bed ? "on bed" : "not on bed", `movement: ${m.movement}${m.restless ? " (restless)" : ""}`,
     `${m.process_ms} ms/frame`
   ].map(t => `<span>${t}</span>`).join("");
