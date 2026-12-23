@@ -4,6 +4,8 @@ from pathlib import Path
 
 from ultralytics import YOLO
 
+import subprocess
+import sys
 
 def main():
     ap = argparse.ArgumentParser()
@@ -15,7 +17,25 @@ def main():
     ap.add_argument("--device", default="0")
     ap.add_argument("--model", default="yolov8n.pt")
     args = ap.parse_args()
+    if args.name == "objects_v4":
+        print("Generating oversampled dataset for v4...")
 
+        root = Path(__file__).resolve().parent.parent
+
+        subprocess.run(
+            [sys.executable, str(root / "src" / "oversampling.py")],
+            cwd=root,
+            check=True
+        )
+
+        args.data = str(root / "data" / "objects4" / "data.yaml")
+
+        if not Path(args.data).is_file():
+            raise FileNotFoundError("objects4/data.yaml not found")
+
+        print("Oversampling completed.")
+        print(f"Using dataset: {args.data}")
+        
     model_dir = Path("models").resolve()
     model_dir.mkdir(parents=True, exist_ok=True)
     model = YOLO(str(model_dir / args.model))
