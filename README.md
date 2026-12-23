@@ -108,7 +108,17 @@ python tests/test_alarm_logic.py   # integrated pipeline's alarm rules, no model
 
 ### Model weights
 
-The trained weights are **not in this repository**. Ask Gavin for the three `best.pt` files and put them here (create the folders), or train your own and pass their paths with the flags below:
+The integrated pipeline's weights are **in this repository**, at the paths [config.yaml](config.yaml) reads, so a fresh clone runs as is:
+
+| File | Model | Size |
+|---|---|---|
+| `models/posture_s/weights/best.pt` | A: posture, YOLOv8s-cls | 9.8 MB |
+| `models/posture_clip.joblib` | A: posture, CLIP + logistic regression (CLIP ViT-L/14 itself downloads on first run) | 25 KB |
+| `models/objects_v2/weights/best.pt` | B: baby and bed objects | 21.5 MB |
+| `models/face_baby_det_v5/weights/best.pt` | C: face and baby | 6.2 MB |
+| `models/yolov8n.pt` | COCO person, fallback baby box | 6.2 MB |
+
+The first version, `src/main.py`, takes its weights by flag. Only the face model is in the repository; for the other two, train your own and pass their paths:
 
 | File | Flag |
 |---|---|
@@ -116,7 +126,7 @@ The trained weights are **not in this repository**. Ask Gavin for the three `bes
 | `runs/detect/model/pillow/weights/best.pt` | `--pillow-model` |
 | `runs/classify/model/posture_test_model/weights/best.pt` | `--posture-model` |
 
-The integrated pipeline reads its weights from the paths in [config.yaml](config.yaml): `models/posture_s/`, `models/objects_v2/`, `models/posture_clip.joblib`, the face model at `models/face_baby_det_v5/weights/best.pt` (optional) and `models/yolov8n.pt` (optional COCO fallback). They can be rebuilt with the commands in [Reproduce the integrated pipeline](#reproduce-the-integrated-pipeline). If an optional file is missing, the app prints a notice and runs without it.
+All of them can be rebuilt with the commands in [Reproduce the integrated pipeline](#reproduce-the-integrated-pipeline). The face model and the COCO fallback are optional: if one is missing, the app prints a notice and runs without it.
 
 ## Run
 
@@ -322,7 +332,7 @@ safesleep/
 └── requirements.txt                   # packages besides PyTorch
 ```
 
-Not in git: `data/` (except the files above), `runs/`, `models/`, `webdata/`, all weights, images and videos.
+Not in git: `data/` (except the files above), `runs/`, `webdata/`, images, videos, and every weight file in `models/` except the five listed under [Model weights](#model-weights).
 
 ## Troubleshooting
 
