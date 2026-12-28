@@ -1,0 +1,1936 @@
+[
+ {
+  "file": "normal_01.jpg",
+  "kind": "normal",
+  "width": 720,
+  "height": 960,
+  "posture": "back",
+  "note": "",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.46,
+    0.2,
+    0.65,
+    0.33
+   ],
+   [
+    "baby",
+    0.25,
+    0.19,
+    0.81,
+    0.86
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/seo2/82946946",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Cristian Borquez",
+  "title": "DSCN0904",
+  "openimages_id": "00f1445aa9902737"
+ },
+ {
+  "file": "normal_02.jpg",
+  "kind": "normal",
+  "width": 960,
+  "height": 720,
+  "posture": "back",
+  "note": "Body is mostly hidden, so back or side is a guess",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.18,
+    0.43,
+    0.5,
+    0.8
+   ],
+   [
+    "baby",
+    0.17,
+    0.03,
+    0.79,
+    0.84
+   ],
+   [
+    "pillow",
+    0.06,
+    0,
+    0.53,
+    0.84
+   ],
+   [
+    "loose_blanket",
+    0.45,
+    0.06,
+    0.79,
+    0.78
+   ],
+   [
+    "loose_blanket",
+    0.78,
+    0,
+    1,
+    0.48
+   ],
+   [
+    "stuffed_toy",
+    0.69,
+    0.36,
+    0.9,
+    0.61
+   ],
+   [
+    "stuffed_toy",
+    0.59,
+    0.5,
+    1,
+    0.84
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/dielaughing/4576322764",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "DieLaughing",
+  "title": "Sleepy Boy",
+  "openimages_id": "6023e14f5b5cda51"
+ },
+ {
+  "file": "normal_03.jpg",
+  "kind": "normal",
+  "width": 960,
+  "height": 639,
+  "posture": "back",
+  "note": "Swaddle is not labeled as a loose blanket",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.4,
+    0.33,
+    0.65,
+    0.67
+   ],
+   [
+    "baby",
+    0.12,
+    0.13,
+    0.79,
+    0.68
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/amrufm/3869938164",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "amrufm",
+  "title": "Audi Syahmi first day -30",
+  "openimages_id": "0961416ed7745dbe"
+ },
+ {
+  "file": "normal_04.jpg",
+  "kind": "normal",
+  "width": 960,
+  "height": 721,
+  "posture": "back",
+  "note": "",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.34,
+    0.45,
+    0.51,
+    0.82
+   ],
+   [
+    "baby",
+    0.1,
+    0.29,
+    0.7,
+    1
+   ],
+   [
+    "loose_blanket",
+    0.68,
+    0.28,
+    1,
+    1
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/50066720@N03/5836367225",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Beckie",
+  "title": "first hat, its too big",
+  "openimages_id": "0355eae139b240e8"
+ },
+ {
+  "file": "normal_05.jpg",
+  "kind": "normal",
+  "width": 960,
+  "height": 720,
+  "posture": "stomach",
+  "note": "Between side and stomach; your guide says choose stomach",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.36,
+    0.27,
+    0.6,
+    0.73
+   ],
+   [
+    "baby",
+    0,
+    0.24,
+    1,
+    0.98
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/rahego/3505029200",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Raúl Hernández González",
+  "title": "En el cochecito",
+  "openimages_id": "5056cb8c853463fe"
+ },
+ {
+  "file": "normal_06.jpg",
+  "kind": "normal",
+  "width": 960,
+  "height": 960,
+  "posture": "back",
+  "note": "",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.45,
+    0.37,
+    0.66,
+    0.58
+   ],
+   [
+    "baby",
+    0.42,
+    0.34,
+    0.88,
+    0.77
+   ],
+   [
+    "loose_blanket",
+    0.06,
+    0.57,
+    0.88,
+    1
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/petemcgrath/11974404516",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "bollocky",
+  "title": "Welcome home Jamie xx",
+  "openimages_id": "e94efded439b1e80"
+ },
+ {
+  "file": "normal_07.jpg",
+  "kind": "normal",
+  "width": 960,
+  "height": 640,
+  "posture": "side",
+  "note": "",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.24,
+    0.38,
+    0.42,
+    0.68
+   ],
+   [
+    "baby",
+    0.13,
+    0.28,
+    0.72,
+    0.77
+   ],
+   [
+    "stuffed_toy",
+    0.7,
+    0.3,
+    0.95,
+    0.74
+   ],
+   [
+    "loose_blanket",
+    0,
+    0.66,
+    0.97,
+    1
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/minorissues/4849028528",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Steven Verbruggen",
+  "title": "Met ne beer groter dan hijzelf",
+  "openimages_id": "01e4287fc73e1b41"
+ },
+ {
+  "file": "normal_08.jpg",
+  "kind": "normal",
+  "width": 960,
+  "height": 640,
+  "posture": "back",
+  "note": "",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.13,
+    0.24,
+    0.3,
+    0.47
+   ],
+   [
+    "baby",
+    0.11,
+    0.21,
+    0.97,
+    0.9
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/klif/5116705678",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "deovolenti",
+  "title": "IMG_6297",
+  "openimages_id": "064c1dd9e5b5f116"
+ },
+ {
+  "file": "normal_09.jpg",
+  "kind": "normal",
+  "width": 960,
+  "height": 720,
+  "posture": "back",
+  "note": "Swaddle is not labeled as a loose blanket",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.67,
+    0.42,
+    0.9,
+    0.8
+   ],
+   [
+    "baby",
+    0,
+    0.2,
+    1,
+    0.89
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/jaygooby/46136746",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Jay Gooby",
+  "title": "One day she will be a beautiful butterfly",
+  "openimages_id": "7eb2436fc3b37017"
+ },
+ {
+  "file": "normal_10.jpg",
+  "kind": "normal",
+  "width": 960,
+  "height": 639,
+  "posture": "side",
+  "note": "Knitted thing at the top left is not labeled",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.49,
+    0.42,
+    0.9,
+    0.88
+   ],
+   [
+    "baby",
+    0.03,
+    0.08,
+    1,
+    0.9
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/pacomexico/5297853034",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Jose Francisco Del Valle Mojica",
+  "title": "Max Nap",
+  "openimages_id": "fd29da80d062d4df"
+ },
+ {
+  "file": "normal_11.jpg",
+  "kind": "normal",
+  "width": 960,
+  "height": 720,
+  "posture": "back",
+  "note": "Swaddle is not labeled as a loose blanket",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.43,
+    0.22,
+    0.78,
+    0.67
+   ],
+   [
+    "baby",
+    0,
+    0.19,
+    0.82,
+    1
+   ],
+   [
+    "stuffed_toy",
+    0.48,
+    0,
+    1,
+    0.37
+   ],
+   [
+    "loose_blanket",
+    0,
+    0.6185,
+    0.8355,
+    0.9946
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/lachlanhunt/346520156",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Lachlan Hunt",
+  "title": "Ethan Hunt Sleeping",
+  "openimages_id": "081d5a808457cd2e"
+ },
+ {
+  "file": "normal_12.jpg",
+  "kind": "normal",
+  "width": 960,
+  "height": 717,
+  "posture": "back",
+  "note": "",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.22,
+    0.33,
+    0.55,
+    0.69
+   ],
+   [
+    "baby",
+    0.15,
+    0,
+    1,
+    0.9
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/jennycu/5871600292",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "jencu",
+  "title": "sleeping k (only for 30 min)",
+  "openimages_id": "04e8f90f34a5d376"
+ },
+ {
+  "file": "normal_13.jpg",
+  "kind": "normal",
+  "width": 960,
+  "height": 720,
+  "posture": "side",
+  "note": "Very close shot; body mostly out of frame",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.15,
+    0.1,
+    0.7,
+    0.84
+   ],
+   [
+    "baby",
+    0,
+    0,
+    0.97,
+    0.88
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/yto/5434430163",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Tatsuo Yamashita",
+  "title": "ゆびをしゃぶりながら寝落ちしたとらちゃん (2/11)",
+  "openimages_id": "1e96adedad4f1881"
+ },
+ {
+  "file": "normal_14.jpg",
+  "kind": "normal",
+  "width": 960,
+  "height": 540,
+  "posture": "side",
+  "note": "Nursing cushion is labeled as a pillow",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.48,
+    0.3,
+    0.62,
+    0.58
+   ],
+   [
+    "baby",
+    0.33,
+    0.21,
+    0.71,
+    1
+   ],
+   [
+    "pillow",
+    0.23,
+    0,
+    1,
+    0.92
+   ],
+   [
+    "stuffed_toy",
+    0.01,
+    0.07,
+    0.38,
+    1
+   ],
+   [
+    "loose_blanket",
+    0.45,
+    0.42,
+    0.82,
+    1
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/119886413@N05/16775704042",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "amateur photography by michel",
+  "title": "Arianna",
+  "openimages_id": "05630a360eabf8b8"
+ },
+ {
+  "file": "normal_15.jpg",
+  "kind": "normal",
+  "width": 960,
+  "height": 638,
+  "posture": "back",
+  "note": "Folded cloth at the top is labeled loose_blanket",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.36,
+    0.34,
+    0.52,
+    0.64
+   ],
+   [
+    "baby",
+    0.28,
+    0.29,
+    0.9,
+    1
+   ],
+   [
+    "loose_blanket",
+    0.19,
+    0.03,
+    0.65,
+    0.37
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/crawlem/5134792003",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Mark Crawley",
+  "title": "Erin's first sleep",
+  "openimages_id": "9d773bbeb9b2650b"
+ },
+ {
+  "file": "normal_16.jpg",
+  "kind": "normal",
+  "width": 960,
+  "height": 720,
+  "posture": "side",
+  "note": "",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.35,
+    0.51,
+    0.6,
+    0.79
+   ],
+   [
+    "baby",
+    0.3,
+    0.45,
+    0.82,
+    1
+   ],
+   [
+    "stuffed_toy",
+    0.01,
+    0.02,
+    0.68,
+    0.52
+   ],
+   [
+    "loose_blanket",
+    0,
+    0.45,
+    0.33,
+    1
+   ],
+   [
+    "loose_blanket",
+    0.66,
+    0.05,
+    1,
+    0.98
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/hirotoshi/170411177",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Hirotoshi Maeda",
+  "title": "nodoka",
+  "openimages_id": "0d0e5d41f87736e6"
+ },
+ {
+  "file": "normal_17.jpg",
+  "kind": "normal",
+  "width": 960,
+  "height": 720,
+  "posture": "stomach",
+  "note": "Nursing cushion is labeled as a pillow",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.3,
+    0.27,
+    0.56,
+    0.6
+   ],
+   [
+    "baby",
+    0.24,
+    0.14,
+    0.75,
+    0.65
+   ],
+   [
+    "pillow",
+    0.03,
+    0.28,
+    1,
+    1
+   ],
+   [
+    "loose_blanket",
+    0.49,
+    0.23,
+    1,
+    0.76
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/donhomer/1589991176",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Michael Bentley",
+  "title": "024",
+  "openimages_id": "1aa90602ee5942a4"
+ },
+ {
+  "file": "normal_18.jpg",
+  "kind": "normal",
+  "width": 960,
+  "height": 644,
+  "posture": "back",
+  "note": "Face is seen from below",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.39,
+    0.38,
+    0.55,
+    0.52
+   ],
+   [
+    "baby",
+    0.2,
+    0.36,
+    0.86,
+    1
+   ],
+   [
+    "pillow",
+    0,
+    0,
+    0.38,
+    0.38
+   ],
+   [
+    "pillow",
+    0,
+    0.2,
+    0.14,
+    0.66
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/faircompanies/3819696604",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Nicolás Boullosa",
+  "title": "Ximena Boullosa",
+  "openimages_id": "618dbeb8fb32291f"
+ },
+ {
+  "file": "normal_19.jpg",
+  "kind": "normal",
+  "width": 960,
+  "height": 639,
+  "posture": "side",
+  "note": "Nursing cushion is labeled as a pillow",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.33,
+    0.22,
+    0.62,
+    0.63
+   ],
+   [
+    "baby",
+    0.2,
+    0.18,
+    0.93,
+    0.81
+   ],
+   [
+    "pillow",
+    0,
+    0.1,
+    1,
+    0.98
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/ikex/1418857392",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Lech Karol Pawłaszek",
+  "title": "Dwa dni i śpi.",
+  "openimages_id": "f101358073b0c240"
+ },
+ {
+  "file": "normal_20.jpg",
+  "kind": "normal",
+  "width": 960,
+  "height": 720,
+  "posture": "back",
+  "note": "",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.37,
+    0.43,
+    0.66,
+    0.8
+   ],
+   [
+    "baby",
+    0,
+    0.42,
+    0.71,
+    1
+   ],
+   [
+    "stuffed_toy",
+    0.66,
+    0.03,
+    0.85,
+    0.44
+   ],
+   [
+    "bumper",
+    0,
+    0,
+    0.68,
+    0.28
+   ],
+   [
+    "bumper",
+    0.78,
+    0,
+    1,
+    0.6
+   ],
+   [
+    "loose_blanket",
+    0,
+    0.33,
+    0.38,
+    1
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/azchristopher/190062148",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Christopher Patterson",
+  "title": "My crib",
+  "openimages_id": "390d4f05be8998fe"
+ },
+ {
+  "file": "normal_21.jpg",
+  "kind": "normal",
+  "width": 960,
+  "height": 720,
+  "posture": "back",
+  "note": "",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.43,
+    0.15,
+    0.6,
+    0.34
+   ],
+   [
+    "baby",
+    0.14,
+    0.1,
+    0.73,
+    0.92
+   ],
+   [
+    "loose_blanket",
+    0.09,
+    0.12,
+    0.97,
+    1
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/ingamun/1368340124",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Inga Munsinger Cotton",
+  "title": "Nicholas stretching",
+  "openimages_id": "7054bf8d0e5898e0"
+ },
+ {
+  "file": "normal_22.jpg",
+  "kind": "normal",
+  "width": 960,
+  "height": 640,
+  "posture": "back",
+  "note": "",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.25,
+    0.57,
+    0.35,
+    0.71
+   ],
+   [
+    "baby",
+    0.17,
+    0.57,
+    0.58,
+    1
+   ],
+   [
+    "stuffed_toy",
+    0.2,
+    0.07,
+    0.48,
+    0.5
+   ],
+   [
+    "stuffed_toy",
+    0.41,
+    0.33,
+    0.57,
+    0.59
+   ],
+   [
+    "stuffed_toy",
+    0.52,
+    0.37,
+    0.7,
+    0.7
+   ],
+   [
+    "stuffed_toy",
+    0.27,
+    0.51,
+    0.46,
+    0.7
+   ],
+   [
+    "stuffed_toy",
+    0.6,
+    0.52,
+    0.81,
+    0.86
+   ],
+   [
+    "stuffed_toy",
+    0.77,
+    0.65,
+    0.9,
+    0.9
+   ],
+   [
+    "stuffed_toy",
+    0.88,
+    0.77,
+    1,
+    1
+   ],
+   [
+    "loose_blanket",
+    0.37,
+    0,
+    1,
+    0.58
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/citoyen_du_monde_inc/11017839893",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Alejandro De La Cruz",
+  "title": "Oscar in his crib",
+  "openimages_id": "73dc1b5cb98ddc89"
+ },
+ {
+  "file": "normal_23.jpg",
+  "kind": "normal",
+  "width": 960,
+  "height": 638,
+  "posture": "face_covered",
+  "note": "No face box because the cloth hides the face",
+  "checked": false,
+  "boxes": [
+   [
+    "baby",
+    0.3,
+    0.2,
+    0.69,
+    0.92
+   ],
+   [
+    "loose_blanket",
+    0,
+    0.26,
+    0.53,
+    1
+   ],
+   [
+    "loose_blanket",
+    0.53,
+    0.2,
+    0.7,
+    0.42
+   ],
+   [
+    "bumper",
+    0,
+    0,
+    0.77,
+    0.33
+   ],
+   [
+    "bumper",
+    0.68,
+    0.14,
+    0.98,
+    0.98
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/tofslie/506002350",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Edwin &amp; Kelly Tofslie",
+  "title": "only a baby could sleep this way!",
+  "openimages_id": "4f1812a506a1c880"
+ },
+ {
+  "file": "normal_24.jpg",
+  "kind": "normal",
+  "width": 960,
+  "height": 720,
+  "posture": "back",
+  "note": "",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.45,
+    0.23,
+    0.73,
+    0.59
+   ],
+   [
+    "baby",
+    0.2,
+    0.15,
+    0.82,
+    0.63
+   ],
+   [
+    "loose_blanket",
+    0,
+    0.54,
+    0.88,
+    1
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/tenaciousme/4234442512",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "tenaciousme",
+  "title": "Restless",
+  "openimages_id": "0b19c40384c65c69"
+ },
+ {
+  "file": "normal_25.jpg",
+  "kind": "normal",
+  "width": 960,
+  "height": 720,
+  "posture": "stomach",
+  "note": "Between side and stomach; your guide says choose stomach",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.08,
+    0.18,
+    0.45,
+    0.6
+   ],
+   [
+    "baby",
+    0.05,
+    0.1,
+    1,
+    1
+   ],
+   [
+    "loose_blanket",
+    0,
+    0.34,
+    0.51,
+    1
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/robphoto/5293412642/",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Russ Bowling",
+  "title": "Abbigail",
+  "openimages_id": "5832f3e90ca9c7c6"
+ },
+ {
+  "file": "ir_01.jpg",
+  "kind": "real_ir",
+  "width": 960,
+  "height": 720,
+  "posture": "back",
+  "note": "Baby may be awake; face is small and blurry",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.36,
+    0.45,
+    0.46,
+    0.56
+   ],
+   [
+    "baby",
+    0.32,
+    0.41,
+    0.69,
+    1
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/p_x_g/9061833719",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Peter Galvin",
+  "title": "The Youngling Sleeps",
+  "openimages_id": "e35925f0e7dfb3f1"
+ },
+ {
+  "file": "ir_02.jpg",
+  "kind": "converted_ir",
+  "width": 960,
+  "height": 720,
+  "posture": "back",
+  "note": "Between back and side",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.42,
+    0.18,
+    0.76,
+    0.64
+   ],
+   [
+    "baby",
+    0.22,
+    0.08,
+    0.8,
+    0.84
+   ],
+   [
+    "loose_blanket",
+    0.76,
+    0,
+    1,
+    0.92
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/gracefamily/116922199",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Peter &amp; Joyce Grace",
+  "title": "The sleeping face of Niall",
+  "openimages_id": "4b56d981842f8a2a"
+ },
+ {
+  "file": "ir_03.jpg",
+  "kind": "converted_hard_ir",
+  "width": 960,
+  "height": 720,
+  "posture": "side",
+  "note": "",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.33,
+    0.42,
+    0.51,
+    0.69
+   ],
+   [
+    "baby",
+    0.17,
+    0.28,
+    0.63,
+    0.73
+   ],
+   [
+    "loose_blanket",
+    0.1,
+    0.05,
+    1,
+    1
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/yarhargoat/8479507415",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "bradleyolin",
+  "title": "Untitled",
+  "openimages_id": "e3fbda59e2ae70b0"
+ },
+ {
+  "file": "ir_04.jpg",
+  "kind": "converted_ir",
+  "width": 960,
+  "height": 642,
+  "posture": "back",
+  "note": "",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.69,
+    0.43,
+    0.82,
+    0.63
+   ],
+   [
+    "baby",
+    0.08,
+    0.31,
+    0.88,
+    0.88
+   ],
+   [
+    "stuffed_toy",
+    0.45,
+    0.69,
+    0.69,
+    0.87
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/lesphotosdejerome/4646390575",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Jérôme Decq",
+  "title": "Le repos de la guerrière ;)",
+  "openimages_id": "06cbdf819a834e24"
+ },
+ {
+  "file": "ir_05.jpg",
+  "kind": "converted_hard_ir",
+  "width": 960,
+  "height": 720,
+  "posture": "back",
+  "note": "",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.18,
+    0.45,
+    0.47,
+    0.81
+   ],
+   [
+    "baby",
+    0.1,
+    0.36,
+    0.83,
+    1
+   ],
+   [
+    "loose_blanket",
+    0,
+    0.28,
+    1,
+    1
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/tallkev/4290059412",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Kevin Utting",
+  "title": "Chloe Jane",
+  "openimages_id": "20af1d21449acdce"
+ },
+ {
+  "file": "ir_06.jpg",
+  "kind": "converted_ir",
+  "width": 960,
+  "height": 720,
+  "posture": "face_covered",
+  "note": "Hands cover most of the face, so there is no face box",
+  "checked": false,
+  "boxes": [
+   [
+    "baby",
+    0.25,
+    0.14,
+    0.96,
+    0.65
+   ],
+   [
+    "loose_blanket",
+    0,
+    0,
+    0.5,
+    0.72
+   ],
+   [
+    "loose_blanket",
+    0.28,
+    0.5,
+    1,
+    1
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/for3w/4355027993",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Jornny Liu",
+  "title": "DSCF2637",
+  "openimages_id": "527ec070017d5fa8"
+ },
+ {
+  "file": "ir_07.jpg",
+  "kind": "converted_hard_ir",
+  "width": 960,
+  "height": 868,
+  "posture": "back",
+  "note": "Second child in front is not labeled",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.52,
+    0.28,
+    0.68,
+    0.45
+   ],
+   [
+    "baby",
+    0,
+    0.25,
+    0.7,
+    0.62
+   ],
+   [
+    "pillow",
+    0.13,
+    0,
+    0.68,
+    0.28
+   ],
+   [
+    "loose_blanket",
+    0,
+    0.22,
+    0.64,
+    0.62
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/lanninge/4959563405",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Eric Lanning",
+  "title": "The Snooze Brothers",
+  "openimages_id": "4a53d30e90e6509b"
+ },
+ {
+  "file": "ir_08.jpg",
+  "kind": "converted_ir",
+  "width": 720,
+  "height": 960,
+  "posture": "side",
+  "note": "",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.36,
+    0.35,
+    0.8,
+    0.69
+   ],
+   [
+    "baby",
+    0.34,
+    0.19,
+    0.92,
+    0.96
+   ],
+   [
+    "pillow",
+    0.63,
+    0,
+    1,
+    1
+   ],
+   [
+    "loose_blanket",
+    0,
+    0.1,
+    0.55,
+    1
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/ryanboren/2241261304",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Ryan Boren",
+  "title": "Chase",
+  "openimages_id": "e7873902c6dc1651"
+ },
+ {
+  "file": "ir_09.jpg",
+  "kind": "converted_hard_ir",
+  "width": 960,
+  "height": 640,
+  "posture": "back",
+  "note": "White cushion at the left could be bedding",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.28,
+    0.28,
+    0.68,
+    0.79
+   ],
+   [
+    "baby",
+    0.22,
+    0.13,
+    1,
+    1
+   ],
+   [
+    "pillow",
+    0,
+    0.15,
+    0.36,
+    1
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/minorissues/4959564070",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Steven Verbruggen",
+  "title": "muug",
+  "openimages_id": "1979019d6017a01d"
+ },
+ {
+  "file": "ir_10.jpg",
+  "kind": "converted_ir",
+  "width": 960,
+  "height": 720,
+  "posture": "back",
+  "note": "",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.32,
+    0.25,
+    0.8,
+    0.79
+   ],
+   [
+    "baby",
+    0,
+    0.18,
+    0.9,
+    1
+   ],
+   [
+    "pillow",
+    0.37,
+    0,
+    0.8,
+    0.22
+   ],
+   [
+    "loose_blanket",
+    0.32,
+    0.64,
+    1,
+    1
+   ],
+   [
+    "stuffed_toy",
+    0,
+    0,
+    0.39,
+    0.16
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/airi_papa/118061705",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Airi&#x27;s PAPA",
+  "title": "sleeping boy",
+  "openimages_id": "4af4e490783c02a2"
+ },
+ {
+  "file": "ir_11.jpg",
+  "kind": "converted_hard_ir",
+  "width": 960,
+  "height": 539,
+  "posture": "back",
+  "note": "",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.14,
+    0.08,
+    0.38,
+    0.5
+   ],
+   [
+    "baby",
+    0.07,
+    0,
+    1,
+    1
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/michperu/4832976947",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Manuel Iglesias",
+  "title": "IMG_2989",
+  "openimages_id": "b7d096bd678590bb"
+ },
+ {
+  "file": "ir_12.jpg",
+  "kind": "converted_ir",
+  "width": 960,
+  "height": 638,
+  "posture": "back",
+  "note": "",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.16,
+    0.15,
+    0.56,
+    0.7
+   ],
+   [
+    "baby",
+    0.05,
+    0.02,
+    1,
+    1
+   ],
+   [
+    "loose_blanket",
+    0,
+    0.55,
+    1,
+    1
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/pixxiestails/4586411006",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "pixxiestails",
+  "title": "IMG_5144.JPG",
+  "openimages_id": "2005cd15e3c50207"
+ },
+ {
+  "file": "ir_13.jpg",
+  "kind": "converted_hard_ir",
+  "width": 960,
+  "height": 642,
+  "posture": "back",
+  "note": "Swaddle is not labeled as a loose blanket",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.17,
+    0.22,
+    0.61,
+    0.84
+   ],
+   [
+    "baby",
+    0,
+    0.02,
+    0.65,
+    1
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/metku/12924433034",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "metku",
+  "title": "Fariss Akmal",
+  "openimages_id": "42c25eb4c32512fe"
+ },
+ {
+  "file": "ir_14.jpg",
+  "kind": "converted_ir",
+  "width": 960,
+  "height": 728,
+  "posture": "back",
+  "note": "",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.48,
+    0.28,
+    0.7,
+    0.63
+   ],
+   [
+    "baby",
+    0.28,
+    0.2,
+    0.7,
+    0.64
+   ],
+   [
+    "loose_blanket",
+    0,
+    0.5,
+    1,
+    1
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/tenaciousme/4221118963",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "tenaciousme",
+  "title": "One Day Old",
+  "openimages_id": "aafdd38aa5ef05fb"
+ },
+ {
+  "file": "ir_15.jpg",
+  "kind": "converted_hard_ir",
+  "width": 960,
+  "height": 638,
+  "posture": "side",
+  "note": "",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.18,
+    0.35,
+    0.53,
+    0.73
+   ],
+   [
+    "baby",
+    0.05,
+    0,
+    0.88,
+    1
+   ],
+   [
+    "loose_blanket",
+    0.62,
+    0.08,
+    1,
+    1
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/cantaloupe99/2077420585",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "cantaloupe99",
+  "title": "The Roman Sleeps",
+  "openimages_id": "097edc02cbe2b7ca"
+ },
+ {
+  "file": "ir_16.jpg",
+  "kind": "converted_ir",
+  "width": 960,
+  "height": 720,
+  "posture": "back",
+  "note": "",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.23,
+    0.2,
+    0.7,
+    0.85
+   ],
+   [
+    "baby",
+    0.12,
+    0.11,
+    1,
+    1
+   ],
+   [
+    "loose_blanket",
+    0.6,
+    0.18,
+    1,
+    0.9
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/corsinet/3610582719",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "julie corsi",
+  "title": "Gabriel Dante Corsi",
+  "openimages_id": "2cad533952c1d0f5"
+ },
+ {
+  "file": "ir_17.jpg",
+  "kind": "converted_hard_ir",
+  "width": 960,
+  "height": 720,
+  "posture": "side",
+  "note": "",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.11,
+    0.22,
+    0.55,
+    0.69
+   ],
+   [
+    "baby",
+    0.08,
+    0.04,
+    0.95,
+    0.99
+   ],
+   [
+    "loose_blanket",
+    0.3,
+    0,
+    1,
+    0.37
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/mattchang/64206093",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Matt Chang",
+  "title": "Yvonne Ko",
+  "openimages_id": "a326f53a57952e91"
+ },
+ {
+  "file": "ir_18.jpg",
+  "kind": "converted_ir",
+  "width": 960,
+  "height": 720,
+  "posture": "back",
+  "note": "",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.58,
+    0.37,
+    0.88,
+    0.77
+   ],
+   [
+    "baby",
+    0,
+    0.08,
+    0.98,
+    0.92
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/joshuadf/26702806",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "joshuadf",
+  "title": "DSC00893",
+  "openimages_id": "27f800e4293c2937"
+ },
+ {
+  "file": "ir_19.jpg",
+  "kind": "converted_hard_ir",
+  "width": 960,
+  "height": 720,
+  "posture": "side",
+  "note": "Very close shot; body mostly out of frame",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.23,
+    0.12,
+    0.82,
+    0.8
+   ],
+   [
+    "baby",
+    0,
+    0.02,
+    0.91,
+    0.9
+   ],
+   [
+    "loose_blanket",
+    0.08,
+    0.5,
+    1,
+    1
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/deanj/189689597",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Dean Johnson",
+  "title": "Sleeper",
+  "openimages_id": "c885573f88c66d3d"
+ },
+ {
+  "file": "ir_20.jpg",
+  "kind": "converted_ir",
+  "width": 960,
+  "height": 638,
+  "posture": "stomach",
+  "note": "Between side and stomach; your guide says choose stomach",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.34,
+    0.28,
+    0.68,
+    0.77
+   ],
+   [
+    "baby",
+    0.1,
+    0.11,
+    0.68,
+    0.78
+   ],
+   [
+    "loose_blanket",
+    0,
+    0.17,
+    0.64,
+    1
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/sql_samson/3887330901",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Samson Loo",
+  "title": "Nikko & Momma",
+  "openimages_id": "e408619cbefb92b1"
+ },
+ {
+  "file": "ir_21.jpg",
+  "kind": "converted_hard_ir",
+  "width": 960,
+  "height": 960,
+  "posture": "back",
+  "note": "",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.29,
+    0.12,
+    0.67,
+    0.6
+   ],
+   [
+    "baby",
+    0.1,
+    0.03,
+    0.7,
+    0.78
+   ],
+   [
+    "loose_blanket",
+    0,
+    0.54,
+    1,
+    1
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/eyeliam/8532300611",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Jason Lander",
+  "title": "Goodnight baby P",
+  "openimages_id": "0058e3900919d095"
+ },
+ {
+  "file": "ir_22.jpg",
+  "kind": "converted_ir",
+  "width": 960,
+  "height": 639,
+  "posture": "side",
+  "note": "",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.27,
+    0.26,
+    0.62,
+    0.81
+   ],
+   [
+    "baby",
+    0.05,
+    0.21,
+    0.86,
+    0.95
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/davidht/426492508",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "David Hurt",
+  "title": "Miguelete",
+  "openimages_id": "def986028df62521"
+ },
+ {
+  "file": "ir_23.jpg",
+  "kind": "converted_hard_ir",
+  "width": 960,
+  "height": 568,
+  "posture": "stomach",
+  "note": "Face is turned away, so there is no face box",
+  "checked": false,
+  "boxes": [
+   [
+    "baby",
+    0.08,
+    0.19,
+    0.93,
+    1
+   ],
+   [
+    "loose_blanket",
+    0,
+    0.4,
+    1,
+    0.92
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/ricardo_mangual/8354491405",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Ricardo&#x27;s Photography (Thanks to all the fans!!!)",
+  "title": "_DSC1173-Edit",
+  "openimages_id": "14ca551bdadb4233"
+ },
+ {
+  "file": "ir_24.jpg",
+  "kind": "converted_ir",
+  "width": 960,
+  "height": 640,
+  "posture": "back",
+  "note": "",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.36,
+    0.18,
+    0.82,
+    0.87
+   ],
+   [
+    "baby",
+    0.01,
+    0,
+    0.97,
+    1
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/yto/5004056141",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Tatsuo Yamashita",
+  "title": "とらちゃん寝てるバンザイ",
+  "openimages_id": "174f224824c3ebb4"
+ },
+ {
+  "file": "ir_25.jpg",
+  "kind": "converted_hard_ir",
+  "width": 960,
+  "height": 720,
+  "posture": "side",
+  "note": "Between back and side",
+  "checked": false,
+  "boxes": [
+   [
+    "face",
+    0.35,
+    0.2,
+    0.62,
+    0.79
+   ],
+   [
+    "baby",
+    0,
+    0.02,
+    0.92,
+    1
+   ]
+  ],
+  "source": "https://www.flickr.com/photos/clanlife/2128732368",
+  "license": "https://creativecommons.org/licenses/by/2.0/",
+  "author": "Phil Campbell",
+  "title": "Ella (auto)",
+  "openimages_id": "821962cefad8aa3b"
+ }
+]

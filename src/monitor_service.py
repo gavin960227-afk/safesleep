@@ -11,10 +11,11 @@ Web-app rules on top of main.py:
     webapp.py calls start() after login and stop() on log out.
   - Leave button: leave() mutes alarms for --leave-mute seconds (60) while a
     parent takes the baby out, and ends the current sleep at that moment.
-  - Alarm rules are only checked while a baby is on the bed. Before the baby
-    is detected, or once it has been gone for --absent-after seconds, the
-    status is "no baby" and nothing beeps. A fresh TimeWindowMonitor starts each
-    time the baby (re)appears, so old frames never trigger an alarm.
+  - Before a baby is detected on the bed, the status is "no baby" and nothing
+    beeps. A fresh TimeWindowMonitor starts each time the baby (re)appears.
+  - Once a baby is on the bed, losing it for --missing-after seconds is an
+    ALARM (it may be covered), until it is seen again or a parent presses the
+    Leave button. See presence.py.
 """
 import threading
 import time
@@ -26,6 +27,7 @@ from alarm import Beeper
 from alarm_logic import ALARM, NO_BABY, OK, WARNING
 from hunger import MovementMeter
 from pipeline import SafeSleep
+from presence import BabyPresence
 from sleep_routine import SleepTracker
 from utils import load_config
 
@@ -115,6 +117,7 @@ class MonitorService:
         monitor, last_baby_t = None, None   # TimeWindowMonitor exists only while a baby is on the bed
         prev_level, prev_reasons = OK, []
         movement = MovementMeter(window_s=60)
+        presence = BabyPresence(missing_s=a.missing_after)
         while not stop.is_set():
             cap, is_file = self._open()
             if not cap.isOpened():
@@ -145,24 +148,29 @@ class MonitorService:
                 muted = time.monotonic() < self.mute_until
                 if muted:
                     monitor = None               # no alarm while muted; fresh rules afterwards
+                    presence.reset()             # the parent has the baby: an empty bed is fine
                 # ---- only judge safety while a baby is on the bed ----
                 elif present:
                     if monitor is None:          # baby just (re)appeared: start with a clean history
                         monitor = self.system.monitor()
                     last_baby_t = t
-                elif monitor is not None and t - last_baby_t > a.absent_after:
-                    monitor = None               # baby gone long enough: alarms off
+                elif monitor is not None and not presence.armed and t - last_baby_t > a.absent_after:
+                    monitor = None               # only a brief (false) detection: alarms off
                 if monitor is not None:
                     level, reasons = monitor.update(t, info["state"], info["face_found"])
                     if level == NO_BABY:
                         level, reasons = OK, []
                     if not present and RANK[level] > RANK[prev_level]:
                         # Baby not seen in this frame: don't START a new alarm/warning
-                        # (one already going keeps going until --absent-after runs out).
+                        # A baby that stays away is handled by `presence` below.
                         level, reasons = prev_level, prev_reasons
                 else:
                     level, reasons = OK, []
                 prev_level, prev_reasons = level, reasons
+                # ---- baby was on the bed and is gone, and nobody pressed Leave ----
+                if not muted and presence.update(t, present):
+                    level, reasons = ALARM, [f"baby not visible for {a.missing_after:g}s"]
+                watching = monitor is not None or presence.armed
                 if self.beeper:
                     self.beeper.set(level == ALARM)
                 # ---- sleep routine + movement ----
@@ -175,7 +183,7 @@ class MonitorService:
 
                 if muted:
                     banner = f"LEAVING | alarms muted {self.mute_until - time.monotonic():.0f}s"
-                elif monitor is None:
+                elif not watching:
                     banner = "NO BABY | alarms paused"
                 else:
                     banner = None
@@ -184,7 +192,7 @@ class MonitorService:
 
                 move = movement.score()
                 self._set_status(
-                    camera_ok=True, message="", baby_present=monitor is not None, level=level,
+                    camera_ok=True, message="", baby_present=watching, level=level,
                     muted_s=round(self.mute_until - time.monotonic()) if muted else 0, reasons=reasons,
                     posture=max(info["probs"], key=info["probs"].get) if info["probs"] else None,
                     faces="-" if info["face_found"] is None else len(info["faces"]),
@@ -213,6 +221,7 @@ class MonitorService:
                 self._set_status(camera_ok=False, message="video ended (use --loop to repeat)")
                 return
             monitor = None
+            presence.clear_history()     # still armed: the baby may be covered when the camera is back
             self._set_status(camera_ok=False, message="camera stopped; retrying")
             stop.wait(5)
 

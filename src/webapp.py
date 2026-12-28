@@ -5,6 +5,7 @@ Run from the project root:
     python src/webapp.py                         # webcam 0, http://127.0.0.1:8000
     python src/webapp.py --source video.mp4 --loop --no-sound
     python src/webapp.py --host 0.0.0.0          # open from a phone on the same Wi-Fi
+    python src/webapp.py --pipeline original     # the original three models (src/main.py)
 
 Monitoring (camera, alarm, beep) starts only after a parent logs in and
 stops when they log out. Alarms are only checked while a baby is detected.
@@ -308,15 +309,31 @@ def parse_args(argv=None):
     ap.add_argument("--host", default="127.0.0.1", help="0.0.0.0 to allow phones on the same network")
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--db", default=str(ROOT / "webdata" / "safesleep.db"))
-    # Models, thresholds and alarm timing come from config.yaml, as for main.py
+    ap.add_argument("--pipeline", choices=["integrated", "original"], default="integrated",
+                    help="integrated: main.py in the project root; original: the three models of src/main.py")
+    # integrated: models, thresholds and alarm timing come from config.yaml, as for main.py
     ap.add_argument("--config", default=None, help="config file (default: config.yaml)")
+    # original: same model/alarm options and defaults as src/main.py
+    ap.add_argument("--face-model", default="runs/detect/model/face_baby_det_v5/weights/best.pt")
+    ap.add_argument("--pillow-model", default="runs/detect/model/pillow/weights/best.pt")
+    ap.add_argument("--posture-model", default="runs/classify/model/posture_test_model/weights/best.pt")
+    ap.add_argument("--face-conf", type=float, default=0.25)
+    ap.add_argument("--pillow-conf", type=float, default=0.30)
+    ap.add_argument("--posture-conf", type=float, default=0.60)
+    ap.add_argument("--danger-conf", type=float, default=0.50,
+                    help="P(dangerous) at or above this counts as 'dangerous'")
+    ap.add_argument("--hold", type=float, default=5.0)
+    ap.add_argument("--pillow-hold", type=float, default=1.0)
+    # both pipelines
     ap.add_argument("--source", default="0", help="camera index (e.g. 0) or path to a video file")
     ap.add_argument("--stride", type=int, default=1)
     ap.add_argument("--no-sound", action="store_true", help="no beep on this computer (the browser can still beep)")
     ap.add_argument("--leave-mute", type=float, default=60,
                     help="seconds the Leave button mutes alarms while taking the baby out")
     ap.add_argument("--absent-after", type=float, default=10,
-                    help="seconds without any baby/face detection before alarms switch off")
+                    help="seconds before alarms switch off again after only a brief baby detection")
+    ap.add_argument("--missing-after", type=float, default=5,
+                    help="seconds without the baby before ALARM, unless the Leave button was pressed")
     # Video file options
     ap.add_argument("--loop", action="store_true", help="repeat a video file")
     ap.add_argument("--fast", action="store_true", help="process a video file as fast as possible")
@@ -337,7 +354,11 @@ def main(argv=None):
     Path(args.db).parent.mkdir(parents=True, exist_ok=True)
     store = Store(args.db)
     if not args.no_camera:
-        from monitor_service import MonitorService   # imports ultralytics; skipped with --no-camera
+        # imports ultralytics; skipped with --no-camera
+        if args.pipeline == "original":
+            from monitor_original import MonitorService
+        else:
+            from monitor_service import MonitorService
         print("Loading models...")
         service = MonitorService(args, store)   # loads models only; starts after a parent logs in
     server = ThreadingHTTPServer((args.host, args.port), Handler)
