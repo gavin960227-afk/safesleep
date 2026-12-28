@@ -50,7 +50,7 @@ data/external/*
 *.webm
 
 # ---------- Models / training output ----------
-# Trained weights and run folders stay out of Git, except the five files config.yaml uses
+# Trained weights and run folders stay out of Git, except the seven files the two pipelines use
 # (listed in README > Model weights), which are added with `git add -f`.
 models/*
 !models/.gitkeep

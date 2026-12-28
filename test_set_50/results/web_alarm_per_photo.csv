@@ -1,0 +1,51 @@
+photo,posture_label,should_be,web_app,web_app_sees_baby,reasons
+normal_01.jpg,back,OK,ALARM,True,no face for 5s; dangerous posture for 5s; pillow detected
+normal_02.jpg,back,WARNING,WARNING,True,warning posture for 5s; pillow detected
+normal_03.jpg,back,OK,ALARM,True,no face for 5s; dangerous posture for 5s; pillow detected
+normal_04.jpg,back,OK,OK,False,
+normal_05.jpg,stomach,ALARM,ALARM,True,no face for 5s; dangerous posture for 5s; pillow detected
+normal_06.jpg,back,OK,WARNING,True,pillow detected
+normal_07.jpg,side,WARNING,ALARM,True,no face for 5s; pillow detected
+normal_08.jpg,back,OK,OK,False,
+normal_09.jpg,back,OK,WARNING,True,pillow detected
+normal_10.jpg,side,WARNING,WARNING,True,warning posture for 5s; pillow detected
+normal_11.jpg,back,OK,WARNING,True,pillow detected
+normal_12.jpg,back,OK,WARNING,True,warning posture for 5s; pillow detected
+normal_13.jpg,side,WARNING,WARNING,True,warning posture for 5s
+normal_14.jpg,side,WARNING,ALARM,True,no face for 5s; warning posture for 5s
+normal_15.jpg,back,OK,WARNING,True,pillow detected
+normal_16.jpg,side,WARNING,ALARM,True,no face for 5s; dangerous posture for 5s; pillow detected
+normal_17.jpg,stomach,ALARM,ALARM,True,no face for 5s; warning posture for 5s; pillow detected
+normal_18.jpg,back,WARNING,ALARM,True,no face for 5s; pillow detected
+normal_19.jpg,side,WARNING,ALARM,True,no face for 5s; warning posture for 5s; pillow detected
+normal_20.jpg,back,OK,WARNING,True,pillow detected
+normal_21.jpg,back,OK,OK,True,
+normal_22.jpg,back,OK,OK,False,
+normal_23.jpg,face_covered,ALARM,OK,False,
+normal_24.jpg,back,OK,OK,True,
+normal_25.jpg,stomach,ALARM,ALARM,True,dangerous posture for 5s; pillow detected
+ir_01.jpg,back,OK,WARNING,True,pillow detected
+ir_02.jpg,back,OK,WARNING,True,pillow detected
+ir_03.jpg,side,WARNING,ALARM,True,dangerous posture for 5s; pillow detected
+ir_04.jpg,back,OK,ALARM,True,no face for 5s; pillow detected
+ir_05.jpg,back,OK,ALARM,True,dangerous posture for 5s; pillow detected
+ir_06.jpg,face_covered,ALARM,WARNING,True,warning posture for 5s; pillow detected
+ir_07.jpg,back,WARNING,ALARM,True,dangerous posture for 5s
+ir_08.jpg,side,WARNING,ALARM,True,no face for 5s
+ir_09.jpg,back,WARNING,ALARM,True,no face for 5s; pillow detected
+ir_10.jpg,back,WARNING,WARNING,True,pillow detected
+ir_11.jpg,back,OK,OK,False,
+ir_12.jpg,back,OK,WARNING,True,warning posture for 5s; pillow detected
+ir_13.jpg,back,OK,ALARM,True,no face for 5s; pillow detected
+ir_14.jpg,back,OK,ALARM,True,no face for 5s; dangerous posture for 5s
+ir_15.jpg,side,WARNING,OK,False,
+ir_16.jpg,back,OK,ALARM,True,no face for 5s; pillow detected
+ir_17.jpg,side,WARNING,ALARM,True,dangerous posture for 5s
+ir_18.jpg,back,OK,WARNING,True,warning posture for 5s; pillow detected
+ir_19.jpg,side,WARNING,WARNING,True,pillow detected
+ir_20.jpg,stomach,ALARM,ALARM,True,dangerous posture for 5s; pillow detected
+ir_21.jpg,back,OK,ALARM,True,dangerous posture for 5s
+ir_22.jpg,side,WARNING,ALARM,True,no face for 5s; pillow detected
+ir_23.jpg,stomach,ALARM,OK,False,
+ir_24.jpg,back,OK,WARNING,True,pillow detected
+ir_25.jpg,side,WARNING,ALARM,True,dangerous posture for 5s; pillow detected

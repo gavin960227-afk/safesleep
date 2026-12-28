@@ -1,6 +1,7 @@
 import argparse
 import threading
 import time
+from pathlib import Path
 
 import cv2
 from ultralytics import YOLO
@@ -9,6 +10,16 @@ from alarm_logic import ALARM, OK, WARNING, Rules, SafetyMonitor
 
 FONT = cv2.FONT_HERSHEY_SIMPLEX
 LEVEL_COLOR = {OK: (0, 150, 0), WARNING: (0, 160, 255), ALARM: (0, 0, 255)}  # BGR
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def weights(path):
+    """Weights path as given, or in the project root, or the copy in models/ that comes with the repository."""
+    p = Path(path)
+    for c in (p, ROOT / p, ROOT / "models" / p.parent.parent.name / "weights" / p.name):
+        if c.exists():
+            return str(c)
+    return str(p)
 
 
 class Beeper:
@@ -42,11 +53,29 @@ def detections(result, min_conf):
     return out
 
 
-def classify_posture(model, image, min_conf):
-    """Returns ('dangerous' | 'warning' | 'safe' | None, confidence)."""
+def classify_posture(model, image, min_conf, full_frame=None, danger_conf=0.5):
+    """Returns ('dangerous' | 'warning' | 'safe' | None, confidence).
+
+    Safety bias for 'dangerous' (fix for "dangerous posture but bar stays green"):
+    - 'dangerous' wins whenever P(dangerous) >= danger_conf, even if it is not the top class
+      or the top class is below min_conf.
+    - The model was trained on crops of the posture dataset's own boxes, but here it gets the
+      face model's 'baby' box, which is often a different size or only part of the baby.
+      So when a full_frame is given, it is classified too and the higher P(dangerous) is used.
+      On the 16 dangerous validation photos this catches 13 instead of 10, with no new false
+      alarms on the 24 safe photos.
+    """
     r = model(image, verbose=False)[0]
+    names = {i: n.lower() for i, n in r.names.items()}
+    danger_id = next((i for i, n in names.items() if n.startswith("danger")), None)
+    p_danger = float(r.probs.data[danger_id]) if danger_id is not None else 0.0
+    if full_frame is not None and full_frame is not image and danger_id is not None:
+        p_danger = max(p_danger, float(model(full_frame, verbose=False)[0].probs.data[danger_id]))
+    if p_danger >= danger_conf:
+        return "dangerous", p_danger
+
     conf = float(r.probs.top1conf)
-    name = r.names[int(r.probs.top1)].lower()
+    name = names[int(r.probs.top1)]
     if name.startswith("danger"):
         name = "dangerous"
     return (name if conf >= min_conf else None), conf
@@ -78,6 +107,8 @@ def main():
     ap.add_argument("--face-conf", type=float, default=0.25)
     ap.add_argument("--pillow-conf", type=float, default=0.30)
     ap.add_argument("--posture-conf", type=float, default=0.60)#if all possibilities is lower than the threshol then output none
+    ap.add_argument("--danger-conf", type=float, default=0.50,
+                    help="P(dangerous) at or above this counts as 'dangerous' even if it is not the top class")
     ap.add_argument("--hold", type=float, default=5.0, help="seconds before face/posture rules fire")
     ap.add_argument("--pillow-hold", type=float, default=1.0, help="seconds a pillow must be seen (0 = immediately)")
     ap.add_argument("--stride", type=int, default=1, help="process every Nth frame")
@@ -86,9 +117,9 @@ def main():
     ap.add_argument("--no-sound", action="store_true")
     args = ap.parse_args()
 
-    face_model = YOLO(args.face_model)
-    pillow_model = YOLO(args.pillow_model)
-    posture_model = YOLO(args.posture_model)
+    face_model = YOLO(weights(args.face_model))
+    pillow_model = YOLO(weights(args.pillow_model))
+    posture_model = YOLO(weights(args.posture_model))
     monitor = SafetyMonitor(Rules(face_missing_s=args.hold, danger_posture_s=args.hold,
                                   warning_posture_s=args.hold, pillow_s=args.pillow_hold))
     beeper = None if args.no_sound else Beeper()
@@ -119,7 +150,8 @@ def main():
 
         # Posture model input: the baby crop if the face model also finds 'baby', else the full frame.
         posture_img = crop(frame, max(babies, key=lambda d: d[1])[2]) if babies else frame
-        posture, _ = classify_posture(posture_model, posture_img, args.posture_conf) if posture_img.size else (None, 0)
+        posture, _ = classify_posture(posture_model, posture_img, args.posture_conf, frame, args.danger_conf) \
+            if posture_img.size else (None, 0)
 
         level, reasons = monitor.update(t, bool(faces), posture, bool(pillows))
 
